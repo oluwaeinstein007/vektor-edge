@@ -11,7 +11,15 @@
 set -euo pipefail
 
 BUNDLE_DIR="${1:?Usage: bootstrap-k3s-edge.sh <path-to-airgap-bundle-dir>}"
-K3S_VERSION="${K3S_VERSION:-v1.31.4+k3s1}"
+# The version actually downloaded into this bundle by provision-offline-bundle.sh
+# takes priority over K3S_VERSION/the fallback default below — the two scripts
+# run on different machines at different times, so nothing enforces them
+# agreeing except reading it back from the bundle itself.
+if [[ -f "${BUNDLE_DIR}/K3S_VERSION" ]]; then
+  K3S_VERSION="$(<"${BUNDLE_DIR}/K3S_VERSION")"
+else
+  K3S_VERSION="${K3S_VERSION:-v1.31.4+k3s1}"
+fi
 
 if [[ ! -f "${BUNDLE_DIR}/k3s" || ! -f "${BUNDLE_DIR}/k3s-airgap-images-arm64.tar.zst" ]]; then
   echo "error: ${BUNDLE_DIR} doesn't look like a bundle from provision-offline-bundle.sh" >&2

@@ -15,6 +15,7 @@ curl -sSL -o "${OUT_DIR}/k3s" "${BASE_URL}/k3s-arm64"
 curl -sSL -o "${OUT_DIR}/k3s-airgap-images-arm64.tar.zst" "${BASE_URL}/k3s-airgap-images-arm64.tar.zst"
 curl -sSL -o "${OUT_DIR}/install.sh" "https://get.k3s.io"
 chmod +x "${OUT_DIR}/k3s" "${OUT_DIR}/install.sh"
+echo "${K3S_VERSION}" > "${OUT_DIR}/K3S_VERSION"
 
 echo "==> Bundle ready at ${OUT_DIR}. Copy it to the Jetson (Samsung T7 Shield"
 echo "    SSD per §11.4, or over the Peplink LAN before it goes fully offline)"
