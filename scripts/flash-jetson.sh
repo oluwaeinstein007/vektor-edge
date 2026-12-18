@@ -24,7 +24,8 @@ if [[ ! -x "${L4T_DIR}/flash.sh" ]]; then
 fi
 
 echo "==> Verifying the Jetson is visible in recovery mode over USB"
-if ! grep -q "0955:" <<<"$(lsusb)"; then # NVIDIA vendor ID
+# A failing lsusb is treated as "not found", as the old pipefail pipeline did.
+if ! usb_devices=$(lsusb) || ! grep -q "0955:" <<<"${usb_devices}"; then # NVIDIA vendor ID
   echo "error: no NVIDIA device found on USB. Is the board in Force Recovery Mode?" >&2
   exit 1
 fi

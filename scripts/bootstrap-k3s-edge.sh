@@ -41,7 +41,14 @@ INSTALL_K3S_EXEC="server --disable traefik --disable servicelb --write-kubeconfi
 "${BUNDLE_DIR}/install.sh"
 
 echo "==> Waiting for node to be Ready"
-until grep -q True <<<"$(k3s kubectl get node -o jsonpath='{.items[0].status.conditions[?(@.type=="Ready")].status}' 2>/dev/null)"; do
+# Check kubectl's exit status separately so a failing kubectl keeps us
+# waiting (as the old pipefail pipeline did) without piping into grep -q.
+node_ready() {
+  local status
+  status=$(k3s kubectl get node -o jsonpath='{.items[0].status.conditions[?(@.type=="Ready")].status}' 2>/dev/null) || return 1
+  grep -q True <<<"${status}"
+}
+until node_ready; do
   sleep 2
 done
 
