@@ -41,7 +41,7 @@ INSTALL_K3S_EXEC="server --disable traefik --disable servicelb --write-kubeconfi
 "${BUNDLE_DIR}/install.sh"
 
 echo "==> Waiting for node to be Ready"
-until k3s kubectl get node -o jsonpath='{.items[0].status.conditions[?(@.type=="Ready")].status}' 2>/dev/null | grep -q True; do
+until grep -q True <<<"$(k3s kubectl get node -o jsonpath='{.items[0].status.conditions[?(@.type=="Ready")].status}' 2>/dev/null)"; do
   sleep 2
 done
 

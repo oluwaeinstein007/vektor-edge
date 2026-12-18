@@ -4,6 +4,7 @@
   "private": true,
   "description": "Node/TS tooling for vektor-edge — EDGE-007's memory-budget CI gate. Shell scripts (flash-jetson.sh etc.) stay shell; this is the one piece that's genuinely program logic, so it's TS like the rest of the stack (§9.2, §10.2's TypeScript-first strategy).",
   "type": "module",
+  "packageManager": "pnpm@10.28.1",
   "scripts": {
     "build": "tsc -p tsconfig.json",
     "dev": "tsc -p tsconfig.json --watch",

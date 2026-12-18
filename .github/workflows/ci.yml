@@ -35,6 +35,9 @@ jobs:
         with:
           node-version: 22
       - uses: pnpm/action-setup@v4
+        with:
+          # No root package.json in this repo; read packageManager from scripts/.
+          package_json_file: scripts/package.json
       - run: pnpm install
       - run: pnpm lint
       - run: pnpm test
